@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbot RAG</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Chatbot RAG (từ tài liệu của bạn)</h1>
+    <form action="/chat" method="post">
+      <textarea name="query" placeholder="Nhập câu hỏi..." required>{{ query or '' }}</textarea>
+      <button type="submit">Gửi</button>
+    </form>
+
+    {% if answer %}
+    <div class="result">
+      <h3>💬 Trả lời:</h3>
+      <p>{{ answer }}</p>
+      <h4>Nguồn tham khảo:</h4>
+      <ul>
+        {% for r in retrieved %}
+          <li><b>{{ r.source }}</b> (độ tương đồng: {{ "%.3f"|format(r.score) }})</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
