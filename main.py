@@ -174,5 +174,24 @@ def chat():
 @app.route("/")
 def index():
     return render_template("index.html")
+@app.route("/upload", methods=["POST"])
+def upload():
+    file = request.files.get("file")
+    if not file:
+        return "⚠️ Không có file nào được tải lên.", 400
+
+    ext = Path(file.filename).suffix.lower()
+    if ext not in [".txt", ".pdf", ".docx", ".doc"]:
+        return "⚠️ Chỉ hỗ trợ file .txt, .pdf, .docx, .doc", 400
+
+    save_path = os.path.join(DOCS_DIR, file.filename)
+    file.save(save_path)
+
+    # rebuild embeddings
+    docs = load_documents(DOCS_DIR)
+    build_embeddings(docs)
+
+    return f"✅ Đã tải lên và cập nhật tài liệu: {file.filename}"
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

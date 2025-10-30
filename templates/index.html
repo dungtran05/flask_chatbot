@@ -4,27 +4,32 @@
   <meta charset="UTF-8">
   <title>Chatbot RAG</title>
   <link rel="stylesheet" href="/static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
+  <div class="background"></div>
   <div class="container">
-    <h1>Chatbot RAG (từ tài liệu của bạn)</h1>
-    <form action="/chat" method="post">
-      <textarea name="query" placeholder="Nhập câu hỏi..." required>{{ query or '' }}</textarea>
-      <button type="submit">Gửi</button>
+    <h1>🤖 Chatbot RAG</h1>
+    <p class="subtitle">Trợ lý AI trả lời từ tài liệu của bạn</p>
+
+    <form action="/chat" method="post" class="chat-form">
+      <textarea name="query" placeholder="Nhập câu hỏi của bạn..." required>{{ query or '' }}</textarea>
+      <button type="submit">🚀 Gửi câu hỏi</button>
     </form>
 
     {% if answer %}
     <div class="result">
       <h3>💬 Trả lời:</h3>
-      <p>{{ answer }}</p>
-      <h4>Nguồn tham khảo:</h4>
-      <ul>
-        {% for r in retrieved %}
-          <li><b>{{ r.source }}</b> (độ tương đồng: {{ "%.3f"|format(r.score) }})</li>
-        {% endfor %}
-      </ul>
+      <p class="answer">{{ answer }}</p>
+
+    
     </div>
+
     {% endif %}
+      <form action="/upload" method="post" enctype="multipart/form-data" class="upload-form">
+    <input type="file" name="file" required>
+    <button type="submit">📤 Tải lên tài liệu</button>
+  </form>
   </div>
 </body>
 </html>
